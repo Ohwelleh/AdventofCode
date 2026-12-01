@@ -1,12 +1,15 @@
-from heapq import heapify, heappush, heappop
+from heapq import heapify, heappush, heappop, nlargest, nsmallest
 
 def main():
     rawData = loadData('input.txt')
 
+    
     answerP1 = solve1(rawData)
     answerP2 = solve2(rawData)
+    
 
-    print(answerP2)
+    
+    print(answerP1)
 
 
 def solve2(data):
@@ -26,9 +29,8 @@ def solve2(data):
         idTup = (val, int(key))
         heappush(minHeap, idTup)
 
-    for i in range(3):
-        temp = heappop(minHeap)
-        total *= temp[1]
+    temp = nsmallest(3, minHeap)
+    total = temp[0][1] * temp[1][1] * temp[2][1] 
 
     return total
 
@@ -49,9 +51,17 @@ def solve1(data):
         idTup = (-val, int(key))
         heappush(maxHeap, idTup)
 
-    for i in range(3):
-        temp = heappop(maxHeap)
-        total *= temp[1]
+    # This code is theoretically faster time complexity wise. Being O(n log(k)).
+    temp = nsmallest(3, maxHeap)
+    total = temp[0][1] * temp[1][1] * temp[2][1] 
+
+    # This code was sufficient for the problem, but was theoretically slower. Being (n + k log(n))
+    #   beacuse hepify takes O(n) in-place, and each heappop takes O(log(n)).
+    # for i in range(3):
+    #     temp = heappop(maxHeap)
+    #     total *= temp[1]
+
+    
 
     return total
 
