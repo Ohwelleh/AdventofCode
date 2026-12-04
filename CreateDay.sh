@@ -14,6 +14,7 @@ main() {
     mkdir -p "$local_dir"
     curl -X GET -s --cookie "session=$ADVENT_OF_CODE_SESSION_ID" https://adventofcode.com/"$1"/day/"$2"/input >"$local_dir"/input.txt
     cp AdventCode/template.py "$local_dir"/solution.py
+    cp AdventCode/test_temple.py "$local_dir"/test_solution.py
     touch "$local_dir"/sample.txt
     # sleep 0.1
     # sed -i "" "s;day0;day$2;g;" "$local_dir"/solution.py
