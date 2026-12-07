@@ -2,7 +2,7 @@ from itertools import chain, product
 import re
 
 def main():
-    rawData = loadData('sample.txt')
+    rawData = loadData('input.txt')
 
     # answerP1 = solve1(rawData)
     answerP2 = solve2(rawData)
@@ -13,7 +13,6 @@ def main():
 # Constants
 MAXDIGITS = 4
 LIMIT = 10 ** MAXDIGITS
-PRUNELIMIT = LIMIT * 10
 
 
 
@@ -59,30 +58,26 @@ def useButton(value, button):
 def solve2(data):
     splitData = data[0].split(" ")
 
-    tempCheck = []
+    tempCheck = set()
     visited = set()
-    unvisited = [([], 0)]
+    unvisited = [0]
 
     while unvisited:
-        path, value = unvisited.pop()
+        value = unvisited.pop()
 
-        if value >= PRUNELIMIT:
-            return
-        if len(path) > 0 and value < LIMIT:
-            tempCheck.append(value)
+        if value in visited: continue
+    
+        visited.add(value)
+        tempCheck.add(value)
 
         for btn in splitData:
             tempVal = useButton(value, btn)
-            if 0 <= tempVal < PRUNELIMIT:
-                tempPath = path + [btn]
-                checkPath = (tuple(tempPath), tempVal)
-                if checkPath not in visited:
-                    visited.add(checkPath)
-                    unvisited.append((tempPath, tempVal))
+            if 0 <= tempVal < LIMIT:
+                if tempVal not in visited:
+                    unvisited.append(tempVal)
+        
 
-    print(tempCheck)    
-    sortedSet = set(tempCheck)
-    return sum(sortedSet)
+    return sum(tempCheck)
 
 
 # Note: Once solved look back at a solution involving a Trie
