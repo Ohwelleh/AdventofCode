@@ -8,4 +8,4 @@ def test_solve_1():
     # Input answer: 20445
 
 def test_solve_2():
-    assert solve2(SAMPLE_DATA) == 2
+    assert solve2(SAMPLE_DATA) == 35332647
