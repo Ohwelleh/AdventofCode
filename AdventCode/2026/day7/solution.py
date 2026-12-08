@@ -1,4 +1,5 @@
 import re
+import numpy as np
 from fractions import Fraction
 
 def main():
@@ -30,7 +31,65 @@ def getInstructions(loc: str):
 
 
 def solve2(data):
-    return 2
+
+    names = set()
+    for inst in data:
+        
+        name, kind, args = getInstructions(inst)
+        names.add(name)
+
+        if kind == 'from':
+            names.add(args[2])
+        elif kind == 'between':
+            names.add(args[0])
+            names.add(args[1])
+
+    idx = {name: i for i, name in enumerate(sorted(names))}
+    nVar = len(idx)
+    nEq = len(data)
+
+    # building dense matrixes for x and y
+    Ax = np.zeros((nEq, nVar), dtype=np.float64)
+    Ay = np.zeros((nEq, nVar), dtype=np.float64)
+    bx = np.zeros(nEq, dtype=np.float64)
+    by = np.zeros(nEq, dtype=np.float64)
+
+
+    for i, line in enumerate(data):
+        name, kind, args = getInstructions(line)
+        if kind == 'at':
+            Ax[i, idx[name]] = 1.0
+            Ay[i, idx[name]] = 1.0
+            bx[i] = args[0]
+            by[i] = args[1]
+        elif kind == 'from':
+            Ax[i, idx[name]] = 1.0
+            Ax[i, idx[args[2]]] = -1.0
+            Ay[i, idx[name]] = 1.0
+            Ay[i, idx[args[2]]] = -1.0
+            bx[i] = args[0]
+            by[i] = args[1]
+        else:  # between
+            Ax[i, idx[name]] = 2.0
+            Ax[i, idx[args[0]]] = -1.0
+            Ax[i, idx[args[1]]] = -1.0
+            Ay[i, idx[name]] = 2.0
+            Ay[i, idx[args[0]]] = -1.0
+            Ay[i, idx[args[1]]] = -1.0
+
+    # Solve
+    # x_sol= np.linalg.solve(Ax, bx)
+    # y_sol = np.linalg.solve(Ay, by)
+
+    x_sol, *_ = np.linalg.lstsq(Ax, bx, rcond=None)
+    y_sol, *_ = np.linalg.lstsq(Ay, by, rcond=None)
+
+    # Convert to exact halves
+    x_val = Fraction(x_sol[idx['X']]).limit_denominator(2)
+    y_val = Fraction(y_sol[idx['X']]).limit_denominator(2)
+
+    return f"{x_val},{y_val}"
+
 
 
 def solve1(data):
