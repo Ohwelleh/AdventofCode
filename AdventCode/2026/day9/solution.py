@@ -6,6 +6,15 @@ def main():
 
     print(answerP1)
 
+# TRACE POSITIONS = (X, Y)
+FTRACE = (1, 1)
+SEVENTRACE = (-1, 1)
+LTRACE = (1, -1)
+JTRACE = (-1, -1)
+TRACEPOS = {'F' : FTRACE, '7': SEVENTRACE, 'L': LTRACE, 'J': JTRACE}
+
+PRINTTIMES = {'|': 2, '-': 3, 'F' : 5, '7': 7, 'L': 11, 'J': 13}
+
 
 def solve2(data):
     return 2
